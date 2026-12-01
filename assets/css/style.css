@@ -652,3 +652,58 @@ p { margin: 0 0 1.1em; }
   .opportunity-banner { align-items: flex-start; flex-direction: column; gap: 10px; padding: 18px; }
   .opportunity-grid { grid-template-columns: 1fr; gap: 20px; }
 }
+
+/* ---------- Event invitation · Saturday 12 December 2026 ----------
+   Warm champagne and natural stone, directly below the hero photograph. Hidden by main.js after the event. */
+.invite {
+  --champagne: #F1E7D6; --champagne-deep: #E4D3B5; --stone-ink: #5B5045;
+  display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  background: linear-gradient(140deg, var(--champagne) 0%, #EADCC4 55%, var(--champagne-deep) 100%);
+  border-top: 1px solid rgba(134, 101, 69, .28); border-bottom: 1px solid rgba(134, 101, 69, .28);
+}
+.invite[hidden], [data-rsvp][hidden] { display: none; }
+.invite__plate { margin: 0; position: relative; min-height: 420px; overflow: hidden; }
+.invite__plate img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.invite__text { padding: clamp(44px, 6.5vw, 104px) var(--gutter); max-width: 660px; color: var(--stone-ink); }
+.invite__eyebrow {
+  display: flex; align-items: center; gap: 14px; margin-bottom: 1.4em;
+  font: 500 11px/1.4 var(--sans); letter-spacing: .32em; text-transform: uppercase; color: var(--bronze);
+}
+.invite__eyebrow::after { content: ""; flex: 0 0 56px; height: 1px; background: currentColor; opacity: .6; }
+.invite__title { font-size: clamp(2.5rem, 4.4vw, 4.2rem); line-height: 1.02; margin-bottom: .45em; color: var(--charcoal); text-wrap: balance; }
+.invite__when {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px;
+  font: 500 13px/1.5 var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--charcoal);
+  padding: 14px 0; margin: 0 0 1.5em; border-top: 1px solid rgba(134, 101, 69, .35); border-bottom: 1px solid rgba(134, 101, 69, .35);
+}
+.invite__sep { color: var(--bronze); }
+.invite__lede { font: 400 clamp(1.25rem, 1.8vw, 1.5rem)/1.45 var(--serif); color: var(--charcoal); }
+.invite__where { font-size: 12px; letter-spacing: .24em; text-transform: uppercase; color: var(--bronze); margin: 1.6em 0 1.8em; }
+.invite__btn {
+  display: inline-flex; align-items: center; gap: 18px; padding: 19px 28px;
+  background: var(--charcoal); color: var(--champagne); text-decoration: none;
+  font: 500 12px/1.3 var(--sans); letter-spacing: .2em; text-transform: uppercase;
+  transition: background .3s, color .3s;
+}
+.invite__btn::after { content: "→"; letter-spacing: 0; transition: transform .4s var(--ease); }
+.invite__btn:hover { background: var(--bronze); color: #fff; }
+.invite__btn:hover::after { transform: translateX(4px); }
+@media (max-width: 860px) {
+  .invite { grid-template-columns: 1fr; }
+  .invite__plate { min-height: 0; }
+  .invite__plate img { position: static; aspect-ratio: 16 / 10; height: auto; }
+  .invite__text { padding: 36px var(--gutter) 44px; }
+  .invite__when { flex-direction: column; align-items: flex-start; gap: 2px; }
+  .invite__sep { display: none; }
+  .invite__btn { display: flex; justify-content: space-between; width: 100%; }
+}
+
+/* RSVP mode of the enquiry form */
+.field[hidden] { display: none; }
+.field select {
+  width: 100%; background: rgba(246, 242, 235, .04); border: 0; border-bottom: 1px solid var(--line-light);
+  color: var(--ivory); font: 400 16px/1.5 var(--sans); padding: 10px 12px; border-radius: 0; min-height: 47px; color-scheme: dark;
+}
+.field select:focus-visible { outline: 1px solid var(--oak); outline-offset: 2px; }
+.enquiry__rsvp { font-size: 14px; line-height: 1.6; color: var(--sand); margin: -6px 0 22px; }
+.enquiry__rsvp .text-link { margin-left: 4px; font-size: 11px; text-decoration: underline; text-underline-offset: 4px; }

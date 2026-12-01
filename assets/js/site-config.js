@@ -18,7 +18,7 @@ window.SITE_CONFIG = {
     { value: 'Optional', label: 'Internal Lift' },
     { value: 'Mid-Dec 2026', label: 'Interior Works Planned' },
     { value: 'March 2027', label: 'Ready for Market — Target' },
-    { value: 'Deposit taken', label: 'Unit 2' }
+    { value: 'SOLD — $3,275,000', label: 'Unit 2' }
   ],
 
   // Enquiries go to the existing owner-managed form inbox.
@@ -43,6 +43,17 @@ window.SITE_CONFIG = {
     provider: 'formspree',
     id: 'mqpebgqv',
     subject: 'Unit 1 design and display-home enquiry: The Terrigal Residence'
+  },
+
+  // The 12 December 2026 developer and builder event. The invitation (#event in index.html) and its
+  // RSVP links hide themselves after `ends`. RSVPs go through the enquiry form above with this subject,
+  // and the email carries an "enquiry_type" line so attendees are easy to pick out.
+  event: {
+    ends: '2026-12-12T16:00:00+11:00',
+    subject: 'RSVP: Meet the Developer & Builder, Saturday 12 December 2026, 2–4 pm',
+    label: 'RSVP: Meet the Developer & Builder, Saturday 12 December 2026, 2–4 pm',
+    formTitle: 'RSVP — Saturday, 12 December',
+    placeholder: 'Names of everyone attending, and any questions for the developer or builder.'
   },
 
   // Measurement. Nothing from Google loads until an ID is set.

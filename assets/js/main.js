@@ -197,6 +197,15 @@
     show(fpCfg.defaultLevel || entries[0].id);
   }
 
+  /* ---------- Event invitation: hide it, and every RSVP link, once the event has ended ---------- */
+  var invite = document.getElementById('event');
+  var eventEnds = Date.parse((cfg.event && cfg.event.ends) || (invite && invite.getAttribute('data-ends')) || '');
+  var eventLive = !(eventEnds && Date.now() > eventEnds);
+  if (!eventLive) {
+    if (invite) invite.hidden = true;
+    Array.prototype.forEach.call(document.querySelectorAll('[data-rsvp]'), function (a) { a.hidden = true; });
+  }
+
   /* ---------- Inspection enquiry form ----------
      Sent with fetch to the provider in site-config.js (Formspree or Web3Forms). Visitors go to
      thank-you/ ONLY after the provider confirms delivery. A one-time token travels with them
@@ -218,6 +227,38 @@
       dateIn.min = t.getFullYear() + '-' + ('0' + (t.getMonth() + 1)).slice(-2) + '-' + ('0' + t.getDate()).slice(-2);
     }
 
+    /* RSVP mode for the 12 December event: the invitation's RSVP button (data-rsvp) or a #rsvp link
+       switches this form to RSVP, with its own subject line, a "number attending" field and an
+       enquiry_type line in the email. Submission, the thank-you page and conversion tracking are shared. */
+    var ev = cfg.event || {};
+    var rsvp = false;
+    var titleEl = document.getElementById('h-enquiry');
+    var titleText = titleEl ? titleEl.textContent : '';
+    var msgIn = form.elements.message;
+    var msgPh = msgIn ? msgIn.getAttribute('placeholder') : '';
+    var setRsvp = function (on) {
+      rsvp = !!on && eventLive;
+      form.classList.toggle('is-rsvp', rsvp);
+      if (titleEl) titleEl.textContent = rsvp ? (ev.formTitle || 'RSVP') : titleText;
+      var note = document.getElementById('rsvp-note'); if (note) note.hidden = !rsvp;
+      var fd = document.getElementById('field-date'); if (fd) fd.hidden = rsvp;
+      var fg = document.getElementById('field-guests'); if (fg) fg.hidden = !rsvp;
+      if (msgIn) msgIn.setAttribute('placeholder', rsvp ? (ev.placeholder || msgPh) : msgPh);
+      submit.textContent = rsvp ? 'Send RSVP' : 'Send Enquiry';
+    };
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('[data-rsvp]');
+      if (!a) return;
+      setRsvp(true);
+      if (window.TR_TRACKING) window.TR_TRACKING.track('rsvp', 'rsvp_click');
+    });
+    var off = document.getElementById('rsvp-off');
+    if (off) off.addEventListener('click', function () { setRsvp(false); form.elements.name.focus(); });
+    if (location.hash === '#rsvp' && eventLive) {
+      setRsvp(true);
+      setTimeout(function () { form.scrollIntoView(); }, 0);
+    }
+
     if (!connected) {
       submit.disabled = true;
       submit.classList.add('btn--pending');
@@ -225,13 +266,13 @@
     }
 
     var send = function (fields) {
-      var url, body;
+      var url, body, subject = rsvp ? (ev.subject || fcfg.subject) : fcfg.subject;
       if (provider === 'formspree') {
         url = 'https://formspree.io/f/' + encodeURIComponent(fcfg.id);
-        body = Object.assign({ _subject: fcfg.subject }, fields);
+        body = Object.assign({ _subject: subject }, fields);
       } else {
         url = 'https://api.web3forms.com/submit';
-        body = Object.assign({ access_key: fcfg.id, subject: fcfg.subject, from_name: 'The Terrigal Residence website',
+        body = Object.assign({ access_key: fcfg.id, subject: subject, from_name: 'The Terrigal Residence website',
                                botcheck: !!fields._gotcha }, fields);
         delete body._gotcha;
       }
@@ -270,6 +311,12 @@
         message: form.elements.message.value.trim() || '(No message)',
         _gotcha: form.elements._gotcha.value
       };
+      if (rsvp) {
+        fields = Object.assign({ enquiry_type: ev.label || 'RSVP', guests: form.elements.guests.value }, fields);
+        delete fields.preferred_date;
+      } else {
+        fields = Object.assign({ enquiry_type: 'General enquiry' }, fields);
+      }
       // Where the visitor came from, when they arrived from an ad (shown in the enquiry email)
       var source = window.TR_TRACKING && window.TR_TRACKING.adSource();
       if (source) fields.source = source;
@@ -279,7 +326,10 @@
         // Delivery confirmed: hand a one-time token to the thank-you page, which records the conversion.
         var token = 'enq-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8);
         var stored = false;
-        try { sessionStorage.setItem('tr-enquiry', token); stored = true; } catch (err) { /* storage blocked */ }
+        try {
+          sessionStorage.setItem('tr-enquiry', token); stored = true;
+          if (rsvp) sessionStorage.setItem('tr-rsvp', '1'); else sessionStorage.removeItem('tr-rsvp');
+        } catch (err) { /* storage blocked */ }
         if (!stored && window.TR_TRACKING) window.TR_TRACKING.track('enquiry', 'generate_lead', { transactionId: token });
         say('Thank you. Your enquiry has been sent.', 'ok');
         form.reset();
