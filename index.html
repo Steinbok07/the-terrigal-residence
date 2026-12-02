@@ -39,7 +39,7 @@
   <link rel="preload" href="assets/fonts/cormorant-garamond-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/cormorant-garamond-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/style.css?v=20261202-vision">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261202-hero">
 
   <script>document.documentElement.classList.add('js');</script>
 
@@ -215,6 +215,14 @@
                sizes="100vw" width="1672" height="941" fetchpriority="high" decoding="async"
                alt="Ocean-view living room at The Terrigal Residence, with a recessed coffered ceiling washed in warm light, oak-toned timber floor, full-width glazed doors framed by linen curtains opening to a deck and the ocean, and ribbed timber cabinetry along the right wall">
         </button>
+        <!-- Meet the Developer card over the hero photograph (kept clear of the ocean view in the centre
+             windows). Its button opens the registration form in the invitation below. Hidden after the event. -->
+        <aside class="hero-invite" aria-label="Meet the Developer, Saturday 12 December" data-register>
+          <p class="hero-invite__eyebrow">Meet the Developer</p>
+          <p class="hero-invite__title">Your Home. Your Vision.</p>
+          <p class="hero-invite__when">Saturday 12 December <span aria-hidden="true">|</span> 2–4 pm</p>
+          <a class="hero-invite__btn" href="#register" data-register-open>Register<span class="hero-invite__more"> Your Interest</span></a>
+        </aside>
         <figcaption><span class="plate__no">Plate 01</span>Display home · Unit 2 — The living room, beneath its coffered ceiling, opens to the coast.</figcaption>
       </figure>
 
@@ -740,6 +748,6 @@
     <p class="viewer__caption" id="viewer-caption"></p>
   </div>
 
-  <script src="assets/js/main.js?v=20261202-register" defer></script>
+  <script src="assets/js/main.js?v=20261202-hero" defer></script>
 </body>
 </html>

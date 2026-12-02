@@ -271,6 +271,15 @@
         regBtn.setAttribute('aria-expanded', 'false');
       }
     });
+    // The card over the hero photograph: scroll to the invitation and open the form there.
+    Array.prototype.forEach.call(document.querySelectorAll('[data-register-open]'), function (a) {
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        invite.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        openReg(true);
+        if (window.TR_TRACKING) window.TR_TRACKING.track('registration_open', 'meet_developer_register_click', { params: { placement: 'hero' } });
+      });
+    });
     // Shareable links (email, social, ads) such as terrigalhousesforsale.com.au/#register open the form straight away.
     if (location.hash === '#register' || location.hash === '#rsvp') {
       setTimeout(function () { invite.scrollIntoView(); openReg(true); }, 0);
