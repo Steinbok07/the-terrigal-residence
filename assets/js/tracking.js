@@ -17,6 +17,9 @@
  *  - phone / email: any click on a tel: or mailto: link. These are interactions, not proof
  *    that a call or email took place.
  *  - listing: any click on a link marked data-listing (the agency listing).
+ *  - registration: GA4 event meet_developer_registration, sent by main.js only after the
+ *    12 December registration form is confirmed delivered (with guests and a transaction_id).
+ *    Mark it as a key event in GA4, then import it into Google Ads; or set labels.registration.
  */
 (function () {
   'use strict';
@@ -65,9 +68,11 @@
      label (if set) is sent as a conversion. opts.transactionId removes duplicates in Google Ads. */
   function track(action, eventName, opts) {
     opts = opts || {};
-    window.dataLayer.push({ event: eventName, transaction_id: opts.transactionId });
+    var params = Object.assign({}, opts.params || {});
+    if (opts.transactionId) params.transaction_id = opts.transactionId;
+    window.dataLayer.push(Object.assign({ event: eventName }, params));
     if (!live) return;
-    if (ga) gtag('event', eventName, opts.transactionId ? { transaction_id: opts.transactionId } : {});
+    if (ga) gtag('event', eventName, params);
     if (ads.conversionId && labels[action]) {
       var p = { send_to: ads.conversionId + '/' + labels[action] };
       if (opts.transactionId) p.transaction_id = opts.transactionId;

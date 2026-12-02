@@ -197,27 +197,137 @@
     show(fpCfg.defaultLevel || entries[0].id);
   }
 
-  /* ---------- Event invitation: hide it, and every RSVP link, once the event has ended ---------- */
+  /* ---------- Event invitation: hide it, and every registration link, once the event has ended ---------- */
   var invite = document.getElementById('event');
   var eventEnds = Date.parse((cfg.event && cfg.event.ends) || (invite && invite.getAttribute('data-ends')) || '');
   var eventLive = !(eventEnds && Date.now() > eventEnds);
   if (!eventLive) {
     if (invite) invite.hidden = true;
-    Array.prototype.forEach.call(document.querySelectorAll('[data-rsvp]'), function (a) { a.hidden = true; });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-register]'), function (a) { a.hidden = true; });
+  }
+
+  /* ---------- Sending forms ----------
+     Both forms are sent with fetch to the provider in site-config.js (Formspree or Web3Forms), so they
+     arrive in the same enquiry inbox. Resolves only when the provider confirms delivery. */
+  var c = cfg.contact || {};
+  var fcfg = cfg.enquiryForm || {};
+  var provider = fcfg.provider === 'web3forms' ? 'web3forms' : 'formspree';
+  var connected = !!fcfg.id;
+  var sendForm = function (fields, subject) {
+    var url, body;
+    subject = subject || fcfg.subject;
+    if (provider === 'formspree') {
+      url = 'https://formspree.io/f/' + encodeURIComponent(fcfg.id);
+      body = Object.assign({ _subject: subject }, fields);
+    } else {
+      url = 'https://api.web3forms.com/submit';
+      body = Object.assign({ access_key: fcfg.id, subject: subject, from_name: 'The Terrigal Residence website',
+                             botcheck: !!fields._gotcha }, fields);
+      delete body._gotcha;
+    }
+    return fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify(body)
+    }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (j) {
+        // Formspree answers { ok: true }; Web3Forms answers { success: true }
+        var ok = r.ok && (provider === 'formspree' ? j.ok === true : j.success === true);
+        if (!ok) {
+          var err = new Error('not delivered');
+          err.fields = (j.errors || []).map(function (x) { return x.field; });
+          throw err;
+        }
+      });
+    });
+  };
+  var phoneLine = function () {
+    return (c.firstName || c.name) + ' on ' + c.phone + (c.email ? ' or email ' + c.email : '');
+  };
+
+  /* ---------- Meet the Developer registration (12 December 2026) ----------
+     "Register Your Interest" in the invitation opens a short form in place (no pop-up). On confirmed
+     delivery the form is replaced by the confirmation message and the GA4 event
+     meet_developer_registration is sent (plus a Google Ads conversion if googleAds.labels.registration is set). */
+  var reg = document.getElementById('register');
+  var regBtn = document.getElementById('register-open');
+  if (reg && regBtn && eventLive) {
+    var ev = cfg.event || {};
+    var regStatus = document.getElementById('register-status');
+    var regSubmit = reg.querySelector('[type="submit"]');
+    var regSay = function (msg, kind) { regStatus.textContent = msg; regStatus.className = 'register__status' + (kind ? ' is-' + kind : ''); };
+    var openReg = function (focus) {
+      reg.hidden = false;
+      regBtn.setAttribute('aria-expanded', 'true');
+      if (focus) setTimeout(function () { reg.elements.name.focus({ preventScroll: true }); reg.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }, 30);
+    };
+    regBtn.addEventListener('click', function () {
+      var opening = reg.hidden;
+      if (opening) {
+        openReg(true);
+        if (window.TR_TRACKING) window.TR_TRACKING.track('registration_open', 'meet_developer_register_click');
+      } else {
+        reg.hidden = true;
+        regBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+    // Shareable links (email, social, ads) such as terrigalhousesforsale.com.au/#register open the form straight away.
+    if (location.hash === '#register' || location.hash === '#rsvp') {
+      setTimeout(function () { invite.scrollIntoView(); openReg(true); }, 0);
+    }
+    if (!connected) {
+      regSubmit.disabled = true;
+      regSay('Registrations are not connected yet. Please call ' + phoneLine() + '.', 'error');
+    }
+
+    reg.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!connected || regSubmit.disabled) return;
+      var req = [
+        [reg.elements.name, function (v) { return !!v.trim(); }, 'Please enter your name.'],
+        [reg.elements.email, function (v, el) { return !!v.trim() && el.validity.valid; }, 'Please enter a valid email address.'],
+        [reg.elements.mobile, function (v) { return v.replace(/[^\d]/g, '').length >= 8; }, 'Please enter your mobile number.']
+      ];
+      req.forEach(function (r) { r[0].removeAttribute('aria-invalid'); });
+      for (var i = 0; i < req.length; i++) {
+        if (!req[i][1](req[i][0].value, req[i][0])) { req[i][0].setAttribute('aria-invalid', 'true'); req[i][0].focus(); regSay(req[i][2], 'error'); return; }
+      }
+      var fields = {
+        enquiry_type: ev.label || 'Meet the Developer registration',
+        name: reg.elements.name.value.trim(),
+        email: reg.elements.email.value.trim(),
+        mobile: reg.elements.mobile.value.trim(),
+        guests: reg.elements.guests.value,
+        _gotcha: reg.elements._gotcha.value
+      };
+      var source = window.TR_TRACKING && window.TR_TRACKING.adSource();
+      if (source) fields.source = source;
+      regSubmit.disabled = true;
+      regSay('Sending…');
+      sendForm(fields, ev.subject).then(function () {
+        var token = 'reg-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8);
+        if (window.TR_TRACKING) window.TR_TRACKING.track('registration', 'meet_developer_registration', { transactionId: token, params: { guests: Number(fields.guests) } });
+        var done = document.getElementById('register-done');
+        reg.hidden = true;
+        regBtn.hidden = true;
+        done.hidden = false;
+        done.focus();
+      }).catch(function (err) {
+        var bad = (err && err.fields) || [];
+        if (bad.indexOf('email') > -1) { reg.elements.email.setAttribute('aria-invalid', 'true'); reg.elements.email.focus(); regSay('Please check your email address and try again.', 'error'); }
+        else regSay('Sorry, your registration could not be sent. Please try again, or call ' + phoneLine() + '.', 'error');
+        regSubmit.disabled = false;
+      });
+    });
   }
 
   /* ---------- Inspection enquiry form ----------
-     Sent with fetch to the provider in site-config.js (Formspree or Web3Forms). Visitors go to
-     thank-you/ ONLY after the provider confirms delivery. A one-time token travels with them
+     Visitors go to thank-you/ ONLY after the provider confirms delivery. A one-time token travels with them
      (sessionStorage) so the thank-you page can count the conversion once and only once. */
-  var c = cfg.contact || {};
   var form = document.getElementById('enquiry');
   if (form) {
-    var fcfg = cfg.enquiryForm || {};
-    var provider = fcfg.provider === 'web3forms' ? 'web3forms' : 'formspree';
     var status = document.getElementById('enquiry-status');
     var submit = form.querySelector('[type="submit"]');
-    var connected = !!fcfg.id;
     var say = function (msg, kind) { status.textContent = msg; status.className = 'enquiry__status' + (kind ? ' is-' + kind : ''); };
 
     // no inspection dates in the past
@@ -227,71 +337,11 @@
       dateIn.min = t.getFullYear() + '-' + ('0' + (t.getMonth() + 1)).slice(-2) + '-' + ('0' + t.getDate()).slice(-2);
     }
 
-    /* RSVP mode for the 12 December event: the invitation's RSVP button (data-rsvp) or a #rsvp link
-       switches this form to RSVP, with its own subject line, a "number attending" field and an
-       enquiry_type line in the email. Submission, the thank-you page and conversion tracking are shared. */
-    var ev = cfg.event || {};
-    var rsvp = false;
-    var titleEl = document.getElementById('h-enquiry');
-    var titleText = titleEl ? titleEl.textContent : '';
-    var msgIn = form.elements.message;
-    var msgPh = msgIn ? msgIn.getAttribute('placeholder') : '';
-    var setRsvp = function (on) {
-      rsvp = !!on && eventLive;
-      form.classList.toggle('is-rsvp', rsvp);
-      if (titleEl) titleEl.textContent = rsvp ? (ev.formTitle || 'RSVP') : titleText;
-      var note = document.getElementById('rsvp-note'); if (note) note.hidden = !rsvp;
-      var fd = document.getElementById('field-date'); if (fd) fd.hidden = rsvp;
-      var fg = document.getElementById('field-guests'); if (fg) fg.hidden = !rsvp;
-      if (msgIn) msgIn.setAttribute('placeholder', rsvp ? (ev.placeholder || msgPh) : msgPh);
-      submit.textContent = rsvp ? 'Send RSVP' : 'Send Enquiry';
-    };
-    document.addEventListener('click', function (e) {
-      var a = e.target.closest && e.target.closest('[data-rsvp]');
-      if (!a) return;
-      setRsvp(true);
-      if (window.TR_TRACKING) window.TR_TRACKING.track('rsvp', 'rsvp_click');
-    });
-    var off = document.getElementById('rsvp-off');
-    if (off) off.addEventListener('click', function () { setRsvp(false); form.elements.name.focus(); });
-    if (location.hash === '#rsvp' && eventLive) {
-      setRsvp(true);
-      setTimeout(function () { form.scrollIntoView(); }, 0);
-    }
-
     if (!connected) {
       submit.disabled = true;
       submit.classList.add('btn--pending');
       say('Placeholder: this form is not yet connected to a delivery service, so it cannot send enquiries yet. Please call ' + (c.firstName || c.name) + ' on ' + c.phone + '.', 'pending');
     }
-
-    var send = function (fields) {
-      var url, body, subject = rsvp ? (ev.subject || fcfg.subject) : fcfg.subject;
-      if (provider === 'formspree') {
-        url = 'https://formspree.io/f/' + encodeURIComponent(fcfg.id);
-        body = Object.assign({ _subject: subject }, fields);
-      } else {
-        url = 'https://api.web3forms.com/submit';
-        body = Object.assign({ access_key: fcfg.id, subject: subject, from_name: 'The Terrigal Residence website',
-                               botcheck: !!fields._gotcha }, fields);
-        delete body._gotcha;
-      }
-      return fetch(url, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify(body)
-      }).then(function (r) {
-        return r.json().catch(function () { return {}; }).then(function (j) {
-          // Formspree answers { ok: true }; Web3Forms answers { success: true }
-          var ok = r.ok && (provider === 'formspree' ? j.ok === true : j.success === true);
-          if (!ok) {
-            var err = new Error('not delivered');
-            err.fields = (j.errors || []).map(function (x) { return x.field; });
-            throw err;
-          }
-        });
-      });
-    };
 
     form.addEventListener('submit', function (e) {
       e.preventDefault();
@@ -302,6 +352,7 @@
       if (!email.value.trim() || !email.validity.valid) { email.setAttribute('aria-invalid', 'true'); email.focus(); say('Please enter a valid email address.', 'error'); return; }
 
       var fields = {
+        enquiry_type: 'General enquiry',
         name: name.value.trim(),
         email: email.value.trim(),
         mobile: form.elements.mobile.value.trim() || 'Not given',
@@ -311,25 +362,16 @@
         message: form.elements.message.value.trim() || '(No message)',
         _gotcha: form.elements._gotcha.value
       };
-      if (rsvp) {
-        fields = Object.assign({ enquiry_type: ev.label || 'RSVP', guests: form.elements.guests.value }, fields);
-        delete fields.preferred_date;
-      } else {
-        fields = Object.assign({ enquiry_type: 'General enquiry' }, fields);
-      }
       // Where the visitor came from, when they arrived from an ad (shown in the enquiry email)
       var source = window.TR_TRACKING && window.TR_TRACKING.adSource();
       if (source) fields.source = source;
       submit.disabled = true;
       say('Sending…');
-      send(fields).then(function () {
+      sendForm(fields).then(function () {
         // Delivery confirmed: hand a one-time token to the thank-you page, which records the conversion.
         var token = 'enq-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8);
         var stored = false;
-        try {
-          sessionStorage.setItem('tr-enquiry', token); stored = true;
-          if (rsvp) sessionStorage.setItem('tr-rsvp', '1'); else sessionStorage.removeItem('tr-rsvp');
-        } catch (err) { /* storage blocked */ }
+        try { sessionStorage.setItem('tr-enquiry', token); stored = true; } catch (err) { /* storage blocked */ }
         if (!stored && window.TR_TRACKING) window.TR_TRACKING.track('enquiry', 'generate_lead', { transactionId: token });
         say('Thank you. Your enquiry has been sent.', 'ok');
         form.reset();
@@ -338,8 +380,7 @@
         // Nothing is counted for a failed submission.
         var bad = (err && err.fields) || [];
         if (bad.indexOf('email') > -1) { email.setAttribute('aria-invalid', 'true'); email.focus(); say('Please check your email address and try again.', 'error'); }
-        else say('Sorry, your enquiry could not be sent. Please try again, or call ' + (c.firstName || c.name) + ' on ' + c.phone +
-                 (c.email ? ' or email ' + c.email : '') + '.', 'error');
+        else say('Sorry, your enquiry could not be sent. Please try again, or call ' + phoneLine() + '.', 'error');
         submit.disabled = false;
       });
     });

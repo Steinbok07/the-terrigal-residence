@@ -12,7 +12,7 @@
   <link rel="preload" href="../assets/fonts/cormorant-garamond-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/cormorant-garamond-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../assets/css/style.css?v=20261202-event">
+  <link rel="stylesheet" href="../assets/css/style.css?v=20261202-vision">
   <style>
     .thanks { min-height: 100vh; min-height: 100dvh; padding-top: var(--header-h); }
     .thanks h1 { color: var(--ivory); font-size: clamp(2.6rem, 5vw, 4.4rem); line-height: 1.04; margin-bottom: .5em; text-wrap: balance; }
@@ -20,8 +20,8 @@
   </style>
   <!-- Settings, then the Google tag (Google Ads AW-10939426204 + GA4 G-EKYEZEPNP2). tracking.js installs the standard
        gtag.js snippet with consent defaults and the visitor opt-out, once per page. -->
-  <script src="../assets/js/site-config.js?v=20261202-event"></script>
-  <script src="../assets/js/tracking.js"></script>
+  <script src="../assets/js/site-config.js?v=20261202-register"></script>
+  <script src="../assets/js/tracking.js?v=20261202-register"></script>
 </head>
 <body>
   <header class="site-header is-scrolled">
@@ -40,8 +40,7 @@
     <div class="inspections__text">
       <p class="eyebrow">Unit 1 · Display-Home Visits</p>
       <h1>Thank You for Your Enquiry</h1>
-      <p class="lede" id="rsvp-thanks" hidden>Thank you for your RSVP. We look forward to welcoming you for cocktails on the balcony of Residence Two on Saturday, 12 December 2026, from 2 to 4 pm, at 55 Kurrawyba Avenue, Terrigal.</p>
-      <p class="lede" id="enquiry-thanks">Thank you for your interest in Unit 1 at The Terrigal Residence. The development team has received your enquiry and will be in touch to discuss your ideas or arrange a visit to the Unit 2 display home.</p>
+      <p class="lede">Thank you for your interest in Unit 1 at The Terrigal Residence. The development team has received your enquiry and will be in touch to discuss your ideas or arrange a visit to the Unit 2 display home.</p>
       <div class="contact-actions">
         <a class="btn btn--primary" href="tel:+61417687697"><span class="btn__stack"><span>Call Gavin Yates</span><span class="btn__detail">0417 687 697</span></span></a><a class="btn" href="../#listing">Explore the Unit 1 Opportunity</a>
         <a class="btn" href="../">Return to The Residence</a>
@@ -56,16 +55,7 @@
     // Ads discards any duplicate.
     (function () {
       var token = null;
-      try { token = sessionStorage.getItem('tr-enquiry'); sessionStorage.removeItem('tr-enquiry'); } catch (e) { /* storage blocked */ }
-      // An RSVP for the 12 December event gets its own thank-you line (same conversion as any enquiry).
-      try {
-        if (sessionStorage.getItem('tr-rsvp') === '1') {
-          document.getElementById('rsvp-thanks').hidden = false;
-          document.getElementById('enquiry-thanks').hidden = true;
-          sessionStorage.removeItem('tr-rsvp');
-        }
-      } catch (e) { /* storage blocked */ }
-      if (token && window.TR_TRACKING) window.TR_TRACKING.track('enquiry', 'generate_lead', { transactionId: token });
+      try { token = sessionStorage.getItem('tr-enquiry'); sessionStorage.removeItem('tr-enquiry'); } catch (e) { /* storage blocked */ }      if (token && window.TR_TRACKING) window.TR_TRACKING.track('enquiry', 'generate_lead', { transactionId: token });
     })();
   </script>
 </body>

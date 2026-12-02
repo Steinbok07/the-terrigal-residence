@@ -46,14 +46,13 @@ window.SITE_CONFIG = {
   },
 
   // The 12 December 2026 developer and builder event. The invitation (#event in index.html) and its
-  // RSVP links hide themselves after `ends`. RSVPs go through the enquiry form above with this subject,
-  // and the email carries an "enquiry_type" line so attendees are easy to pick out.
+  // "Register Your Interest" form hide themselves after `ends`. Registrations go to the same inbox as
+  // enquiries (enquiryForm above) with this subject, and the email carries an "enquiry_type" line.
+  // A link to terrigalhousesforsale.com.au/#register opens the form directly.
   event: {
     ends: '2026-12-12T16:00:00+11:00',
-    subject: 'RSVP: Meet the Developer & Builder, Saturday 12 December 2026, 2–4 pm',
-    label: 'RSVP: Meet the Developer & Builder, Saturday 12 December 2026, 2–4 pm',
-    formTitle: 'RSVP — Saturday, 12 December',
-    placeholder: 'Names of everyone attending, and any questions for the developer or builder.'
+    subject: 'Registration: Meet the Developer, Saturday 12 December 2026, 2–4 pm',
+    label: 'Meet the Developer registration: Saturday 12 December 2026, 2–4 pm'
   },
 
   // Measurement. Nothing from Google loads until an ID is set.
@@ -66,7 +65,8 @@ window.SITE_CONFIG = {
       enquiry: 'nc4WCPfxxpgdEJzLqeAo',   // "Terrigal - Private Inspection Enquiry". PRIMARY: inspection enquiry, counted on the thank-you page after confirmed delivery
       phone: '',     // secondary: click on a public contact phone number (a tap, not proof of a call)
       email: '',     // secondary: click on an email address (a click, not proof of an email)
-      listing: ''    // secondary: click through to the agency listing (dataLayer event: listing_click)
+      listing: '',   // secondary: click through to the agency listing (dataLayer event: listing_click)
+      registration: '' // optional: Ads conversion for a confirmed 12 December registration (GA4 event meet_developer_registration)
     }
   },
   // Google Analytics 4: the Terrigal Residence property (separate from any Steinbok analytics).

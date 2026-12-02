@@ -12,8 +12,8 @@
   <!-- Social sharing previews (absolute URLs are required by social networks) -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="The Terrigal Residence">
-  <meta property="og:title" content="The Terrigal Residence — One Last Opportunity">
-  <meta property="og:description" content="Unit 2 SOLD — $3,275,000. Discover Unit 1 at 55 Kurrawyba Avenue: a four-bedroom coastal residence with design options, an optional lift and a March 2027 market target.">
+  <meta property="og:title" content="Your Home. Your Vision. — Residence One, The Terrigal Residence">
+  <meta property="og:description" content="Residence Two SOLD — $3,275,000. Personalise Residence One with the developer and tailor selected finishes to your lifestyle, at 55 Kurrawyba Avenue, Terrigal.">
   <meta property="og:url" content="https://terrigalhousesforsale.com.au/">
   <meta property="og:image" content="https://terrigalhousesforsale.com.au/assets/img/og.jpg">
   <meta property="og:image:type" content="image/jpeg">
@@ -22,8 +22,8 @@
   <meta property="og:image:alt" content="Ocean-view living room at The Terrigal Residence, with a coffered ceiling and full-width glazed doors">
   <meta property="og:locale" content="en_AU">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Unit 1 — Your Last Opportunity at The Terrigal Residence">
-  <meta name="twitter:description" content="Unit 2 SOLD — $3,275,000. Discover Unit 1 at 55 Kurrawyba Avenue: a four-bedroom coastal residence with design options, an optional lift and a March 2027 market target.">
+  <meta name="twitter:title" content="Your Home. Your Vision. — Residence One, The Terrigal Residence">
+  <meta name="twitter:description" content="Residence Two SOLD — $3,275,000. Personalise Residence One with the developer and tailor selected finishes to your lifestyle, at 55 Kurrawyba Avenue, Terrigal.">
   <meta name="twitter:image" content="https://terrigalhousesforsale.com.au/assets/img/og.jpg">
   <meta name="twitter:image:alt" content="Ocean-view living room at The Terrigal Residence, with a coffered ceiling and full-width glazed doors">
 
@@ -39,7 +39,7 @@
   <link rel="preload" href="assets/fonts/cormorant-garamond-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/cormorant-garamond-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/style.css?v=20261202-event">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261202-vision">
 
   <script>document.documentElement.classList.add('js');</script>
 
@@ -131,8 +131,8 @@
   </script>
   <!-- Settings, then the Google tag (Google Ads AW-10939426204 + GA4 G-EKYEZEPNP2). tracking.js installs the standard
        gtag.js snippet with consent defaults and the visitor opt-out, once per page. -->
-  <script src="assets/js/site-config.js?v=20261202-event" defer></script>
-  <script src="assets/js/tracking.js" defer></script>
+  <script src="assets/js/site-config.js?v=20261202-register" defer></script>
+  <script src="assets/js/tracking.js?v=20261202-register" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -221,10 +221,10 @@
       <a class="scroll-cue" href="#residence"><span>Scroll</span><i aria-hidden="true"></i></a>
     </section>
 
-    <!-- ============ EVENT INVITATION · Saturday 12 December 2026 ============
-         Hidden automatically once the event ends (data-ends, Sydney time), together with every RSVP link.
-         The RSVP button switches the enquiry form below into RSVP mode (see assets/js/main.js and
-         `event` in assets/js/site-config.js), so RSVPs use the same delivery and conversion tracking. -->
+    <!-- ============ MEET THE DEVELOPER · Saturday 12 December 2026 ============
+         Wording matches the Facebook campaign ("Your Home. Your Vision."). Hidden automatically once the
+         event ends (data-ends, Sydney time). "Register Your Interest" opens the registration form in place
+         (assets/js/main.js, `event` in assets/js/site-config.js). -->
     <section class="invite" id="event" aria-labelledby="h-invite" data-ends="2026-12-12T16:00:00+11:00">
       <figure class="invite__plate">
         <img src="assets/img/photos/terrigal-balcony-outdoor-dining-ocean-view-960.webp"
@@ -233,13 +233,49 @@
              alt="The balcony of Residence Two set for outdoor dining, looking over treetops to Terrigal Beach and the ocean">
       </figure>
       <div class="invite__text">
-        <p class="invite__eyebrow">An Invitation</p>
-        <h2 class="invite__title" id="h-invite">Meet the Developer.<br>Talk to the Builder.</h2>
-        <p class="invite__when"><time datetime="2026-12-12T14:00:00+11:00">Saturday, 12 December 2026</time><span class="invite__sep" aria-hidden="true">|</span><span>2–4 pm</span></p>
-        <p class="invite__lede">Join us for cocktails on the balcony of Residence Two, take in the spectacular ocean views and experience the craftsmanship behind The Terrigal Residence.</p>
-        <p>Meet the team who brought this exceptional home to life and discover the possibilities for Residence One.</p>
-        <p class="invite__where">55 Kurrawyba Avenue, Terrigal</p>
-        <a class="invite__btn" href="#enquiry" data-rsvp>RSVP — Join Us for Cocktails</a>
+        <p class="invite__eyebrow">Meet the Developer</p>
+        <h2 class="invite__title" id="h-invite">Your Home.<br>Your Vision.</h2>
+        <p class="invite__lede">With Residence Two now sold, discover the unique opportunity to personalise Residence One and tailor selected finishes to your lifestyle.</p>
+        <p class="invite__cocktails">Join us for cocktails on the balcony of Residence Two.</p>
+        <p class="invite__when"><time datetime="2026-12-12T14:00:00+11:00">Saturday 12 December</time><span class="invite__sep" aria-hidden="true">|</span><span>2–4 pm</span></p>
+        <button class="invite__register" id="register-open" type="button" aria-expanded="false" aria-controls="register" data-register>Register Your Interest</button>
+
+        <!-- Registration for the 12 December event: opens in place (no pop-up). Sent to the enquiry inbox;
+             GA4 event meet_developer_registration on confirmed delivery (assets/js/main.js). -->
+        <form class="register" id="register" novalidate hidden aria-labelledby="h-register">
+          <p class="register__title" id="h-register">Register for Saturday, 12 December · 2–4 pm</p>
+          <div class="register__row">
+            <div class="register__field">
+              <label for="r-name">Name</label>
+              <input id="r-name" name="name" type="text" autocomplete="name" required maxlength="120">
+            </div>
+            <div class="register__field">
+              <label for="r-email">Email address</label>
+              <input id="r-email" name="email" type="email" autocomplete="email" required maxlength="200">
+            </div>
+          </div>
+          <div class="register__row">
+            <div class="register__field">
+              <label for="r-mobile">Mobile number</label>
+              <input id="r-mobile" name="mobile" type="tel" autocomplete="tel" inputmode="tel" required maxlength="40">
+            </div>
+            <div class="register__field">
+              <label for="r-guests">Number of guests attending</label>
+              <select id="r-guests" name="guests">
+                <option value="1">1</option><option value="2" selected>2</option><option value="3">3</option>
+                <option value="4">4</option><option value="5">5</option><option value="6">6</option>
+              </select>
+            </div>
+          </div>
+          <div class="enquiry__trap" aria-hidden="true">
+            <label for="r-gotcha">Leave this field empty</label>
+            <input id="r-gotcha" name="_gotcha" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <button class="invite__register register__submit" type="submit">Register</button>
+          <p class="register__note">Your details are used only for this event and your enquiry. <a href="privacy.html">Privacy statement</a></p>
+          <p class="register__status" id="register-status" role="status" aria-live="polite"></p>
+        </form>
+        <p class="register__done" id="register-done" tabindex="-1" hidden>Thank you for registering your interest. We look forward to welcoming you to The Terrigal Residence on Saturday 12 December.</p>
       </div>
     </section>
 
@@ -577,6 +613,28 @@
       </div>
     </section>
 
+    <!-- ============ MAKE IT UNIQUELY YOURS · Residence One personalisation ============
+         Selected finishes, materials and design preferences only: keep the wording clear that this is not
+         open-ended structural change. "Discuss Your Vision" goes to the existing enquiry form. -->
+    <section class="section personalise" id="personalise" aria-labelledby="h-personalise">
+      <div class="personalise__inner reveal">
+        <div class="personalise__head">
+          <p class="eyebrow">Residence One · Personalisation</p>
+          <h2 id="h-personalise">Make It Uniquely Yours</h2>
+        </div>
+        <div class="personalise__body">
+          <p class="lede">Unlike purchasing an already completed residence, Residence One presents a rare opportunity to collaborate directly with the developer and personalise selected elements of your future home.</p>
+          <p>Explore finishes, materials and design preferences to create a residence that reflects your individual taste and lifestyle, subject to construction progress and feasibility.</p>
+          <ul class="personalise__list" aria-label="What you can explore">
+            <li><span>01</span>Finishes</li>
+            <li><span>02</span>Materials</li>
+            <li><span>03</span>Design preferences</li>
+          </ul>
+          <a class="personalise__btn" href="#enquiry">Discuss Your Vision</a>
+        </div>
+      </div>
+    </section>
+
     <!-- ============ 11 THE OPPORTUNITY ============ -->
     <section class="section opportunity" id="listing" aria-labelledby="h-listing">
       <header class="section-head section-head--center reveal">
@@ -618,10 +676,7 @@
         <!-- Inspection enquiry form, delivered by the provider set in `enquiryForm` in site-config.js.
              Until the form ID is set, it shows as not yet connected and can't be submitted. -->
         <form class="enquiry" id="enquiry" novalidate aria-labelledby="h-enquiry">
-          <h3 class="enquiry__title" id="h-enquiry">Visit the Display Home &amp; Discuss Unit 1</h3>
-          <!-- Shown only in RSVP mode (the invitation's RSVP button) -->
-          <p class="enquiry__rsvp" id="rsvp-note" hidden>Saturday, 12 December 2026 · 2–4 pm · Cocktails on the balcony of Residence Two, 55 Kurrawyba Avenue, Terrigal. <button type="button" class="text-link" id="rsvp-off">Make a general enquiry instead</button></p>
-          <div class="enquiry__row">
+          <h3 class="enquiry__title" id="h-enquiry">Visit the Display Home &amp; Discuss Unit 1</h3>          <div class="enquiry__row">
             <div class="field">
               <label for="f-name">Full name</label>
               <input id="f-name" name="name" type="text" autocomplete="name" required maxlength="120">
@@ -636,16 +691,9 @@
               <label for="f-phone">Mobile number <span class="field__opt">optional</span></label>
               <input id="f-phone" name="mobile" type="tel" autocomplete="tel" inputmode="tel" maxlength="40">
             </div>
-            <div class="field" id="field-date">
+            <div class="field">
               <label for="f-date">Preferred visit date <span class="field__opt">optional</span></label>
               <input id="f-date" name="preferred_date" type="date">
-            </div>
-            <div class="field" id="field-guests" hidden>
-              <label for="f-guests">Number attending</label>
-              <select id="f-guests" name="guests">
-                <option value="1">1</option><option value="2" selected>2</option><option value="3">3</option>
-                <option value="4">4</option><option value="5">5</option><option value="6">6</option>
-              </select>
             </div>
           </div>
           <div class="field">
@@ -692,6 +740,6 @@
     <p class="viewer__caption" id="viewer-caption"></p>
   </div>
 
-  <script src="assets/js/main.js?v=20261202-event" defer></script>
+  <script src="assets/js/main.js?v=20261202-register" defer></script>
 </body>
 </html>
