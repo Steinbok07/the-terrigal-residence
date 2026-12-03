@@ -39,7 +39,7 @@
   <link rel="preload" href="assets/fonts/cormorant-garamond-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/cormorant-garamond-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/style.css?v=20261202-hero">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261203-downsize">
 
   <script>document.documentElement.classList.add('js');</script>
 
@@ -132,7 +132,7 @@
   <!-- Settings, then the Google tag (Google Ads AW-10939426204 + GA4 G-EKYEZEPNP2). tracking.js installs the standard
        gtag.js snippet with consent defaults and the visitor opt-out, once per page. -->
   <script src="assets/js/site-config.js?v=20261202-register" defer></script>
-  <script src="assets/js/tracking.js?v=20261202-register" defer></script>
+  <script src="assets/js/tracking.js?v=20261203-downsize" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -229,6 +229,17 @@
       <a class="scroll-cue" href="#residence"><span>Scroll</span><i aria-hidden="true"></i></a>
     </section>
 
+    <!-- ============ DOWNSIZE WITHOUT COMPROMISE · campaign statement beneath the hero ============ -->
+    <section class="downsize" id="downsize" aria-labelledby="h-downsize">
+      <h2 class="downsize__title" id="h-downsize">Downsize Without Compromise.</h2>
+      <p class="downsize__sub">Spectacular ocean views. Four bedrooms. Exceptional coastal living.</p>
+      <p class="downsize__body">Enjoy the convenience of an optional private internal lift servicing all three levels, with the rare opportunity to personalise selected finishes before completion.</p>
+      <ul class="downsize__status" aria-label="Availability">
+        <li class="is-sold"><span>Residence Two</span> SOLD</li>
+        <li class="is-available"><span>Residence One</span> AVAILABLE</li>
+      </ul>
+    </section>
+
     <!-- ============ MEET THE DEVELOPER · Saturday 12 December 2026 ============
          Wording matches the Facebook campaign ("Your Home. Your Vision."). Hidden automatically once the
          event ends (data-ends, Sydney time). "Register Your Interest" opens the registration form in place
@@ -309,6 +320,44 @@
           </button>
           <figcaption><span class="plate__no">Plate 02</span>Display home · Unit 2 — Three levels rise from the street behind a gabled entry and sandstone walls.</figcaption>
         </figure>
+      </div>
+    </section>
+
+    <!-- ============ DESIGNED FOR DOWNSIZING ============
+         Lift, low-maintenance living, generous spaces and personalisation. Claims stay within what is
+         known: the lift is optional and personalisation covers selected finishes, subject to feasibility.
+         The GA4 view events fire from the dedicated sections these cards link to (#connected, #personalise),
+         so scrolling past this overview doesn't count as viewing them. -->
+    <section class="section downsizing" id="downsizing" aria-labelledby="h-downsizing">
+      <header class="section-head section-head--center reveal">
+        <p class="eyebrow">Designed for Downsizing</p>
+        <h2 id="h-downsizing">Room to Live. Less to Maintain.</h2>
+      </header>
+      <div class="downsizing__grid">
+        <article class="downsizing__card">
+          <p class="downsizing__no">01</p>
+          <h3>Optional Private Lift</h3>
+          <p>An optional private internal lift can service all three levels, from the garage to the living and bedroom floors, subject to the agreed design and specification.</p>
+          <a href="#connected">See the lift in Residence Two</a>
+        </article>
+        <article class="downsizing__card">
+          <p class="downsizing__no">02</p>
+          <h3>Low-Maintenance Living</h3>
+          <p>A private courtyard and generous balconies rather than a large garden to keep, a double garage, and an easy walk to Terrigal village and beach.</p>
+          <a href="#details">Explore the details</a>
+        </article>
+        <article class="downsizing__card">
+          <p class="downsizing__no">03</p>
+          <h3>Generous Living Spaces</h3>
+          <p>Four bedrooms across three levels, with open living and dining that flows to the balcony and the ocean beyond.</p>
+          <a href="#living">See the living spaces</a>
+        </article>
+        <article class="downsizing__card">
+          <p class="downsizing__no">04</p>
+          <h3>Personalise Before Completion</h3>
+          <p>Tailor selected finishes, materials and design preferences with the developer, subject to construction progress and feasibility.</p>
+          <a href="#personalise">Make it uniquely yours</a>
+        </article>
       </div>
     </section>
 
@@ -442,7 +491,7 @@
 
     <!-- ============ 06 CONNECTED LIVING ============ -->
     <section class="section connected" id="connected" aria-labelledby="h-connected">
-      <header class="section-head section-head--split reveal">
+      <header class="section-head section-head--split reveal" data-track-view="lift_details_view" data-track-source="connected_living">
         <div>
           <p class="eyebrow">06 — Connected Living</p>
           <h2 id="h-connected">A Lift, If It Suits Your Life.</h2>
@@ -625,7 +674,7 @@
          Selected finishes, materials and design preferences only: keep the wording clear that this is not
          open-ended structural change. "Discuss Your Vision" goes to the existing enquiry form. -->
     <section class="section personalise" id="personalise" aria-labelledby="h-personalise">
-      <div class="personalise__inner reveal">
+      <div class="personalise__inner reveal" data-track-view="personalisation_view" data-track-source="make_it_uniquely_yours">
         <div class="personalise__head">
           <p class="eyebrow">Residence One · Personalisation</p>
           <h2 id="h-personalise">Make It Uniquely Yours</h2>
@@ -748,6 +797,6 @@
     <p class="viewer__caption" id="viewer-caption"></p>
   </div>
 
-  <script src="assets/js/main.js?v=20261202-hero" defer></script>
+  <script src="assets/js/main.js?v=20261203-downsize" defer></script>
 </body>
 </html>

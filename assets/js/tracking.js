@@ -19,7 +19,18 @@
  *  - listing: any click on a link marked data-listing (the agency listing).
  *  - registration: GA4 event meet_developer_registration, sent by main.js only after the
  *    12 December registration form is confirmed delivered (with guests and a transaction_id).
- *    Mark it as a key event in GA4, then import it into Google Ads; or set labels.registration.
+ *    The same registration also sends generate_lead (lead_type: meet_developer_registration).
+ *
+ * Event map (GA4). Completed leads, only after the form provider confirms delivery:
+ *    generate_lead               every lead; lead_type = enquiry | meet_developer_registration
+ *    meet_developer_registration 12 December registrations only (guests)
+ * Interest signals, each at most once per page view per key (main.js trackOnce):
+ *    lift_details_view, personalisation_view (section), floorplan_view (plan_level),
+ *    gallery_engagement (action: open + photo_number, or browse after 3 photos),
+ *    meet_developer_register_click (placement), phone_click, email_click, listing_click.
+ * No event carries a name, email address or phone number. dataLayer pushes are kept for a future
+ * Tag Manager container; there is none today, so nothing is sent twice. If one is added, don't
+ * also create GA4 tags for these events in it.
  */
 (function () {
   'use strict';

@@ -722,6 +722,45 @@ p { margin: 0 0 1.1em; }
   .hero-invite__more { display: none; }
 }
 
+/* ---------- Downsize Without Compromise (campaign statement beneath the hero) ---------- */
+.downsize {
+  text-align: center; padding: clamp(56px, 8vw, 112px) var(--gutter) clamp(52px, 7vw, 96px);
+  background: var(--ivory); border-bottom: 1px solid var(--line);
+}
+.downsize__title { font-size: clamp(2.6rem, 5.4vw, 5rem); line-height: 1.02; margin: 0 auto .35em; max-width: 20ch; text-wrap: balance; }
+.downsize__sub {
+  font: 500 12px/1.7 var(--sans); letter-spacing: .26em; text-transform: uppercase; color: var(--bronze);
+  margin: 0 auto 1.6em; max-width: 72em; text-wrap: balance;
+}
+.downsize__body { font: 400 clamp(1.2rem, 1.8vw, 1.5rem)/1.5 var(--serif); color: var(--charcoal); max-width: 34em; margin: 0 auto 2em; text-wrap: pretty; }
+.downsize__status { list-style: none; margin: 0; padding: 0; display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.downsize__status li {
+  display: inline-flex; align-items: center; gap: 12px; padding: 12px 18px;
+  font: 600 12px/1.2 var(--sans); letter-spacing: .2em; text-transform: uppercase;
+}
+.downsize__status li span { font-weight: 500; letter-spacing: .18em; }
+.downsize__status li span::after { content: "—"; margin-left: 12px; letter-spacing: 0; }
+.downsize__status .is-sold { background: var(--charcoal); color: var(--ivory); }
+.downsize__status .is-available {
+  border: 1px solid #B8955E; color: var(--charcoal);
+  background: linear-gradient(135deg, #EFE0BF 0%, #E2C995 100%);
+}
+@media (max-width: 520px) { .downsize__status { display: flex; flex-direction: column; } .downsize__status li { justify-content: center; } }
+
+/* ---------- Designed for Downsizing: lift, low maintenance, space, personalisation ---------- */
+.downsizing__grid { max-width: var(--max); margin: 0 auto; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(20px, 2.6vw, 36px); }
+.downsizing__card { padding-top: 22px; border-top: 1px solid var(--line); display: flex; flex-direction: column; }
+.downsizing__no { font: 500 11px/1.4 var(--sans); letter-spacing: .28em; color: var(--bronze); margin-bottom: 14px; }
+.downsizing__card h3 { font-size: clamp(1.6rem, 2.2vw, 2.1rem); line-height: 1.1; margin-bottom: .6em; }
+.downsizing__card p:not(.downsizing__no) { font-size: 16px; color: var(--ink); }
+.downsizing__card a {
+  margin-top: auto; padding-top: 10px; align-self: flex-start; text-decoration: none; color: var(--charcoal);
+  font: 500 11px/1.4 var(--sans); letter-spacing: .2em; text-transform: uppercase; border-bottom: 1px solid var(--bronze); padding-bottom: 5px;
+}
+.downsizing__card a::after { content: " →"; }
+@media (max-width: 1000px) { .downsizing__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 40px; } }
+@media (max-width: 600px) { .downsizing__grid { grid-template-columns: 1fr; row-gap: 32px; } }
+
 /* ---------- Make It Uniquely Yours (Residence One personalisation) ---------- */
 .personalise { padding-bottom: var(--section); }
 .personalise__inner {

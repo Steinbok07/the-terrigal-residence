@@ -12,6 +12,33 @@
     return node;
   }
 
+  /* ---------- Engagement measurement (GA4) ----------
+     Interest signals: lift_details_view, floorplan_view, personalisation_view, gallery_engagement.
+     Each fires at most once per page view for the same key, so scrolling back and forth adds nothing.
+     Parameters are labels only (section, plan level, photo number): never names, emails or phone numbers.
+     Completed leads (generate_lead, meet_developer_registration) are sent only after confirmed delivery. */
+  var sentOnce = {};
+  function trackOnce(name, key, params) {
+    var k = name + '|' + (key == null ? '' : key);
+    if (sentOnce[k] || !window.TR_TRACKING) return;
+    sentOnce[k] = true;
+    window.TR_TRACKING.track(name, name, { params: params || {} });
+  }
+  function whenSeen(target, fn, ratio) {
+    if (!target || !('IntersectionObserver' in window)) return;
+    var io = new IntersectionObserver(function (en) {
+      if (en[0].isIntersecting) { io.disconnect(); fn(); }
+    }, { threshold: ratio || 0.5 });
+    io.observe(target);
+  }
+  // Sections marked data-track-view="<event>": one event per page view, whichever marked block is seen first.
+  Array.prototype.forEach.call(document.querySelectorAll('[data-track-view]'), function (node) {
+    whenSeen(node, function () {
+      var name = node.getAttribute('data-track-view');
+      trackOnce(name, '', { section: node.getAttribute('data-track-source') || '' });
+    }, .5);
+  });
+
   /* ---------- Specifications ---------- */
   var specs = document.getElementById('specs');
   if (specs && cfg.specs) {
@@ -80,9 +107,18 @@
     }
     function reset() { z = { s: 1, x: 0, y: 0 }; apply(); }
 
+    // floorplan_view: once per plan level actually seen (the default plan when the viewer first
+    // comes into view, then each other level or the section the visitor chooses).
+    var fpSeen = false;
+    var fpTrack = function (lv) {
+      if (fpSeen) trackOnce('floorplan_view', lv.id, { plan_level: lv === fpCfg.section ? 'Section' : lv.name });
+    };
+    whenSeen(stage, function () { fpSeen = true; if (current) fpTrack(current); }, .5);
+
     function show(id) {
       var lv = entries.filter(function (e) { return e.id === id; })[0] || entries[0];
       current = lv;
+      fpTrack(lv);
       list.querySelectorAll('button').forEach(function (b) {
         b.setAttribute('aria-pressed', String(b.getAttribute('data-level') === lv.id));
       });
@@ -315,7 +351,12 @@
       regSay('Sending…');
       sendForm(fields, ev.subject).then(function () {
         var token = 'reg-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8);
-        if (window.TR_TRACKING) window.TR_TRACKING.track('registration', 'meet_developer_registration', { transactionId: token, params: { guests: Number(fields.guests) } });
+        // Confirmed delivery only. Both events carry the same one-time transaction_id and no contact details:
+        // meet_developer_registration (event-specific) and generate_lead (all completed leads, lead_type tells them apart).
+        if (window.TR_TRACKING) {
+          window.TR_TRACKING.track('registration', 'meet_developer_registration', { transactionId: token, params: { guests: Number(fields.guests) } });
+          window.TR_TRACKING.track('registration_lead', 'generate_lead', { transactionId: token, params: { lead_type: 'meet_developer_registration' } });
+        }
         var done = document.getElementById('register-done');
         reg.hidden = true;
         regBtn.hidden = true;
@@ -381,7 +422,7 @@
         var token = 'enq-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8);
         var stored = false;
         try { sessionStorage.setItem('tr-enquiry', token); stored = true; } catch (err) { /* storage blocked */ }
-        if (!stored && window.TR_TRACKING) window.TR_TRACKING.track('enquiry', 'generate_lead', { transactionId: token });
+        if (!stored && window.TR_TRACKING) window.TR_TRACKING.track('enquiry', 'generate_lead', { transactionId: token, params: { lead_type: 'enquiry' } });
         say('Thank you. Your enquiry has been sent.', 'ok');
         form.reset();
         setTimeout(function () { window.location.href = 'thank-you/'; }, stored ? 0 : 800);
@@ -444,10 +485,14 @@
     var count = document.getElementById('viewer-count');
     var caption = document.getElementById('viewer-caption');
     var items = [], index = 0, opener = null;
+    var viewed = {}, viewedCount = 0;
 
     function show(i) {
       index = (i + items.length) % items.length;
       var it = items[index];
+      // gallery_engagement "browse": once per page view, when a visitor has looked at three or more photographs.
+      if (!viewed[index]) { viewed[index] = true; viewedCount++; }
+      if (viewedCount === 3) trackOnce('gallery_engagement', 'browse', { action: 'browse', photos_viewed: 3 });
       img.classList.add('is-loading');
       img.onload = function () { img.classList.remove('is-loading'); };
       img.removeAttribute('srcset');
@@ -468,6 +513,8 @@
 
     function open(list, i, from) {
       items = list; opener = from || document.activeElement;
+      // gallery_engagement "open": once per photograph per page view (photo_number = Plate number).
+      trackOnce('gallery_engagement', 'open-' + i, { action: 'open', photo_number: i + 1 });
       root.hidden = false;
       document.body.style.overflow = 'hidden';
       show(i);
