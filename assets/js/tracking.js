@@ -25,7 +25,7 @@
  *    generate_lead               every lead; lead_type = enquiry | meet_developer_registration
  *    meet_developer_registration 12 December registrations only (guests)
  * Interest signals, each at most once per page view per key (main.js trackOnce):
- *    lift_details_view, personalisation_view (section), floorplan_view (plan_level),
+ *    downsizing_section_view, lift_details_view, personalisation_view (section), floorplan_view (plan_level),
  *    gallery_engagement (action: open + photo_number, or browse after 3 photos),
  *    meet_developer_register_click (placement), phone_click, email_click, listing_click.
  * No event carries a name, email address or phone number. dataLayer pushes are kept for a future

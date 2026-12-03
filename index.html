@@ -39,7 +39,7 @@
   <link rel="preload" href="assets/fonts/cormorant-garamond-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/cormorant-garamond-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/style.css?v=20261203-downsize">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261203-proposition">
 
   <script>document.documentElement.classList.add('js');</script>
 
@@ -132,7 +132,7 @@
   <!-- Settings, then the Google tag (Google Ads AW-10939426204 + GA4 G-EKYEZEPNP2). tracking.js installs the standard
        gtag.js snippet with consent defaults and the visitor opt-out, once per page. -->
   <script src="assets/js/site-config.js?v=20261202-register" defer></script>
-  <script src="assets/js/tracking.js?v=20261203-downsize" defer></script>
+  <script src="assets/js/tracking.js?v=20261203-proposition" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -182,30 +182,32 @@
 
     <!-- ============ 01 ARRIVAL ============ -->
     <section class="arrival" aria-labelledby="title">
-      <div class="masthead">
-        <h1 class="masthead__title" id="title">The Terrigal Residence</h1>
-        <div class="masthead__aside">
-          <p class="masthead__headline">Your Last Opportunity to Make It Yours</p>
-          <p class="masthead__place">Unit 1 · 55 Kurrawyba Avenue <span aria-hidden="true">·</span> Terrigal</p>
+      <!-- Central proposition: fits the first screen on phone, tablet and desktop (85% of visitors are on
+           phones; paid-social visitors stay about four seconds). Lift is the highlighted fact; enquiry
+           buttons sit here as well as at the foot of the page. The downsizing_section_view event comes
+           from the "Designed for Downsizing" section further down, not from this block. -->
+      <div class="proposition">
+        <div class="proposition__lead">
+          <p class="proposition__brand">The Terrigal Residence <span aria-hidden="true">·</span> 55 Kurrawyba Avenue, Terrigal</p>
+          <h1 class="proposition__title" id="title">Downsize Without Compromise.</h1>
+          <p class="proposition__lede">Exchange city living for an exceptional coastal lifestyle without sacrificing space, luxury or convenience.</p>
         </div>
-      </div>
-
-      <!-- Key facts and the inspection action, visible on arrival (no overlay on the photograph) -->
-      <div class="keyfacts">
-        <ul class="keyfacts__list" aria-label="Key features">
-          <li>4 Bedrooms</li>
-          <li>Open Design Ideas</li>
-          <li>Optional Lift</li>
-          <li>Double Garage</li>
-          <li>Ocean Views</li>
-          <li>March 2027 Market Target</li>
-        </ul>
-        <a class="keyfacts__cta" href="#inspections">Visit the Display Home</a>
-      </div>
-
-      <div class="opportunity-banner">
-        <p><strong>Unit 2 — SOLD — $3,275,000</strong><span>Unit 1 — The last opportunity at The Terrigal Residence</span></p>
-        <a href="#listing">Explore the opportunity <span aria-hidden="true">↗</span></a>
+        <div class="proposition__side">
+          <ul class="proposition__facts" aria-label="Residence One at a glance">
+            <li>Four generous bedrooms</li>
+            <li>Spectacular ocean views</li>
+            <li class="is-lift"><span>Optional private internal lift servicing all three levels</span> <a href="#connected">See the lift</a></li>
+            <li>Opportunity to personalise selected finishes</li>
+          </ul>
+          <p class="proposition__status">
+            <span class="is-sold">Residence Two <b>SOLD</b> <small>$3,275,000</small></span>
+            <span class="is-available">Residence One <b>AVAILABLE</b></span>
+          </p>
+          <div class="proposition__actions">
+            <a class="proposition__enquire" href="#enquiry">Enquire Now</a>
+            <a class="proposition__call" href="tel:+61417687697">Call Gavin <span>0417 687 697</span></a>
+          </div>
+        </div>
       </div>
       <p class="display-note">Photographs show completed Unit 2, available to visit by appointment as the display home. Explore its finishes as inspiration for Unit 1.</p>
       <figure class="plate plate--hero">
@@ -227,17 +229,6 @@
       </figure>
 
       <a class="scroll-cue" href="#residence"><span>Scroll</span><i aria-hidden="true"></i></a>
-    </section>
-
-    <!-- ============ DOWNSIZE WITHOUT COMPROMISE · campaign statement beneath the hero ============ -->
-    <section class="downsize" id="downsize" aria-labelledby="h-downsize">
-      <h2 class="downsize__title" id="h-downsize">Downsize Without Compromise.</h2>
-      <p class="downsize__sub">Spectacular ocean views. Four bedrooms. Exceptional coastal living.</p>
-      <p class="downsize__body">Enjoy the convenience of an optional private internal lift servicing all three levels, with the rare opportunity to personalise selected finishes before completion.</p>
-      <ul class="downsize__status" aria-label="Availability">
-        <li class="is-sold"><span>Residence Two</span> SOLD</li>
-        <li class="is-available"><span>Residence One</span> AVAILABLE</li>
-      </ul>
     </section>
 
     <!-- ============ MEET THE DEVELOPER · Saturday 12 December 2026 ============
@@ -330,7 +321,7 @@
          The GA4 view events fire from the dedicated sections these cards link to (#connected, #personalise),
          so scrolling past this overview doesn't count as viewing them. -->
     <section class="section downsizing" id="downsizing" aria-labelledby="h-downsizing">
-      <header class="section-head section-head--center reveal">
+      <header class="section-head section-head--center reveal" data-track-view="downsizing_section_view" data-track-source="designed_for_downsizing">
         <p class="eyebrow">Designed for Downsizing</p>
         <h2 id="h-downsizing">Room to Live. Less to Maintain.</h2>
       </header>
@@ -798,6 +789,6 @@
     <p class="viewer__caption" id="viewer-caption"></p>
   </div>
 
-  <script src="assets/js/main.js?v=20261203-downsize" defer></script>
+  <script src="assets/js/main.js?v=20261203-proposition" defer></script>
 </body>
 </html>
