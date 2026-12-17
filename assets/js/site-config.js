@@ -15,7 +15,7 @@ window.SITE_CONFIG = {
   specs: [
     { value: '04', label: 'Proposed Bedrooms' },
     { value: 'Open for discussion', label: 'Design' },
-    { value: 'Optional', label: 'Internal Lift' },
+    { value: 'Included — ordered', label: 'Internal Lift' },
     { value: 'Selected finishes', label: 'Personalisation' },
     { value: 'By appointment', label: 'Private Inspections' },
     { value: 'SOLD — $3,275,000', label: 'Unit 2' }
