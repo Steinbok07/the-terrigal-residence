@@ -236,10 +236,16 @@
   /* ---------- Event invitation: hide it, and every registration link, once the event has ended ---------- */
   var invite = document.getElementById('event');
   var eventEnds = Date.parse((cfg.event && cfg.event.ends) || (invite && invite.getAttribute('data-ends')) || '');
-  var eventLive = !(eventEnds && Date.now() > eventEnds);
-  if (!eventLive) {
-    if (invite) invite.hidden = true;
-    Array.prototype.forEach.call(document.querySelectorAll('[data-register]'), function (a) { a.hidden = true; });
+  var eventLive = Number.isFinite(eventEnds) && Date.now() < eventEnds;
+  if (invite) invite.hidden = !eventLive;
+  Array.prototype.forEach.call(document.querySelectorAll('[data-register]'), function (a) { a.hidden = !eventLive; });
+  // Old event campaign links should lead to the current private inspection form, not a hidden registration.
+  if (!eventLive && ['#event', '#register', '#rsvp'].indexOf(location.hash) !== -1) {
+    history.replaceState(null, '', '#enquiry');
+    requestAnimationFrame(function () {
+      var enquiry = document.getElementById('enquiry');
+      if (enquiry) enquiry.scrollIntoView({ block: 'start' });
+    });
   }
 
   /* ---------- Sending forms ----------
@@ -466,7 +472,7 @@
       qc.appendChild(el('span', { 'class': 'quick-contact__num' }, c.phone));
       quick.appendChild(qc);
     }
-    quick.appendChild(el('a', { 'class': 'quick-contact__enquire', href: '#enquiry' }, 'Enquire'));
+    quick.appendChild(el('a', { 'class': 'quick-contact__enquire', href: '#enquiry' }, 'Inspection'));
     quick.hidden = false;
     var pastHero = false, atEnquiry = false;
     var syncQuick = function () { quick.classList.toggle('is-shown', pastHero && !atEnquiry); };
